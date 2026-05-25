@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | พอร์ตโฟลิโอของฉัน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Prompt for Thai text -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            pink: '#ffd1dc',      /* Base pastel pink */
+                            darkpink: '#ffb6c1',  /* Slightly darker for hover states */
+                            lightpink: '#fff0f5', /* Very light for backgrounds */
+                            text: '#4a4a4a',      /* Soft dark gray for readable text */
+                            accent: '#ff8da1'     /* Stronger pink for accents/buttons */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar to match theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f5; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb6c1; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8da1; 
+        }
+        
+        /* Glassmorphism utility class */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-pastel-lightpink text-pastel-text font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 glass shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-pastel-accent tracking-wider">
+                        <i class="fa-solid fa-heart mr-2 text-pastel-pink"></i>MyPort
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-pastel-text hover:text-pastel-accent transition duration-300 font-medium">หน้าแรก</a>
+                    <a href="#about" class="text-pastel-text hover:text-pastel-accent transition duration-300 font-medium">เกี่ยวกับฉัน</a>
+                    <a href="#skills" class="text-pastel-text hover:text-pastel-accent transition duration-300 font-medium">ทักษะ</a>
+                    <a href="#contact" class="text-pastel-text hover:text-pastel-accent transition duration-300 font-medium">ติดต่อ</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-pastel-text hover:text-pastel-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-pastel-text hover:text-pastel-accent hover:bg-pastel-lightpink transition">หน้าแรก</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-pastel-text hover:text-pastel-accent hover:bg-pastel-lightpink transition">เกี่ยวกับฉัน</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-pastel-text hover:text-pastel-accent hover:bg-pastel-lightpink transition">ทักษะ</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-pastel-text hover:text-pastel-accent hover:bg-pastel-lightpink transition">ผลงาน</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-pastel-text hover:text-pastel-accent hover:bg-pastel-lightpink transition">ติดต่อ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Decorative background shapes -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-pastel-pink rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            
+            <!-- Text Content -->
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 animate-fade-in-up">
+                <h2 class="text-xl md:text-2xl text-pastel-accent font-medium mb-2">สวัสดีค่ะ 👋 ฉันคือ</h2>
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-4 leading-tight">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-pastel-accent to-purple-400">คมสัน</span>
+                </h1>
+                <h3 class="text-2xl md:text-3xl text-gray-600 mb-6">นักออกแบบ / นักพัฒนาเว็บไซต์</h3>
+                <p class="text-lg text-gray-500 mb-8 max-w-lg mx-auto md:mx-0">
+                    ฉันหลงใหลในการสร้างสรรค์เว็บไซต์ที่สวยงาม ใช้งานง่าย และมอบประสบการณ์ที่ดีให้กับผู้ใช้ ด้วยสไตล์ที่เรียบง่ายแต่โดดเด่น
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#projects" class="px-8 py-3 bg-pastel-accent text-white rounded-full font-medium hover:bg-pink-400 hover:shadow-lg hover:shadow-pink-300/50 transition duration-300 transform hover:-translate-y-1">
+                        ดูผลงานของฉัน
+                    </a>
+                    <a href="#contact" class="px-8 py-3 bg-white border-2 border-pastel-accent text-pastel-accent rounded-full font-medium hover:bg-pastel-lightpink transition duration-300">
+                        ติดต่อฉัน
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Profile Image -->
+            <div class="md:w-1/2 flex justify-center animate-fade-in-up" style="animation-delay: 0.3s;">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <!-- Decorative circle behind image -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-pastel-pink to-purple-200 rounded-full shadow-2xl animate-float"></div>
+                    <!-- Placeholder Image (Replace src with your actual photo) -->
+                    <img src="https://dc.lnwfile.com/_/dc/_raw/r3/ot/zy.jpg" alt="My Profile" class="absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] object-cover rounded-full border-4 border-white shadow-inner z-10">
+                    
+                    <!-- Floating badges -->
+                    <div class="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg z-20 animate-bounce" style="animation-duration: 3s;">
+                        <i class="fa-solid fa-wand-magic-sparkles text-pastel-accent text-2xl"></i>
+                    </div>
+                    <div class="absolute bottom-10 -left-6 bg-white p-3 rounded-2xl shadow-lg z-20 animate-bounce" style="animation-duration: 4s;">
+                        <i class="fa-solid fa-code text-purple-400 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 inline-block relative">
+                    เกี่ยวกับฉัน
+                    <span class="absolute bottom-0 left-0 w-full h-2 bg-pastel-pink rounded-full -z-10 transform translate-y-1"></span>
+                </h2>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://bananapedia.wiki.gg/images/BR_Miku.png?b6d838" alt="Workspace" class="rounded-2xl shadow-xl w-full object-cover">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold text-pastel-accent mb-4">เรื่องราวของฉัน</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                     ฉันเริ่มต้นการเดินทางในโลกของการออกแบบและพัฒนาเว็บไซต์เพราะหลงใหลในการเปลี่ยนไอเดียให้กลายเป็นความจริงบนหน้าจอ ฉันชอบสไตล์ที่ดูสะอาดตา มินิมอล แต่แฝงไปด้วยความน่ารักและสีสันที่ลงตัว (อย่างสีชมพูพาสเทลนี้แหละ!)
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        เป้าหมายของฉันคือการสร้างผลงานที่ไม่เพียงแต่สวยงาม แต่ยังใช้งานได้จริงและตอบโจทย์ความต้องการของผู้ใช้ได้อย่างสมบูรณ์แบบ
+                    </p>
+                    
+                    <!-- Info Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-pastel-lightpink p-4 rounded-xl border border-pastel-pink flex items-center gap-3">
+                            <div class="bg-white p-2 rounded-lg text-pastel-accent">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 text-sm">การศึกษา</h4>
+                                <p class="text-xs text-gray-500">ปริญญาตรี สาขา IT</p>
+                            </div>
+                        </div>
+                        <div class="bg-pastel-lightpink p-4 rounded-xl border border-pastel-pink flex items-center gap-3">
+                            <div class="bg-white p-2 rounded-lg text-pastel-accent">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 text-sm">ประสบการณ์</h4>
+                                <p class="text-xs text-gray-500">2+ ปี ในสายงาน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-pastel-lightpink relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 inline-block relative">
+                    ทักษะความสามารถ
+                    <span class="absolute bottom-0 left-0 w-full h-2 bg-pastel-darkpink rounded-full -z-10 transform translate-y-1"></span>
+                </h2>
+                <p class="text-gray-500 mt-4">เครื่องมือและเทคโนโลยีที่ฉันถนัด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Coding Skills -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-pastel-pink/50">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-code text-pastel-accent mr-3"></i> การพัฒนา (Development)
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">HTML & CSS</span>
+                                <span class="text-sm font-medium text-pastel-accent">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-pastel-darkpink to-pastel-accent h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">JavaScript</span>
+                                <span class="text-sm font-medium text-pastel-accent">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-pastel-darkpink to-pastel-accent h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">React / Tailwind CSS</span>
+                                <span class="text-sm font-medium text-pastel-accent">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-pastel-darkpink to-pastel-accent h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Skills -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-pastel-pink/50">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-pen-nib text-pastel-accent mr-3"></i> การออกแบบ (Design)
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Figma</span>
+                                <span class="text-sm font-medium text-pastel-accent">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-purple-300 to-pink-400 h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">UI/UX Design</span>
+                                <span class="text-sm font-medium text-pastel-accent">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-purple-300 to-pink-400 h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Photoshop / Illustrator</span>
+                                <span class="text-sm font-medium text-pastel-accent">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-gradient-to-r from-purple-300 to-pink-400 h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-pastel-lightpink relative overflow-hidden">
+        <!-- Decor shapes -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white rounded-full opacity-50 mix-blend-overlay"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pastel-pink rounded-full opacity-50 mix-blend-overlay"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                
+                <!-- Contact Info -->
+                <div class="md:w-2/5 bg-gradient-to-br from-pastel-pink to-pastel-accent p-8 text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">ติดต่อฉัน</h3>
+                        <p class="text-pink-100 mb-8 text-sm">ยินดีที่ได้รู้จักค่ะ! หากคุณมีโปรเจกต์ที่น่าสนใจ หรือต้องการพูดคุย ทักมาได้เลยนะคะ</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-envelope w-6 text-xl"></i>
+                                <span class="ml-4 text-sm font-medium">ppilovee01@gmail.com.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-phone w-6 text-xl"></i>
+                                <span class="ml-4 text-sm font-medium">0919922031</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-location-dot w-6 text-xl"></i>
+                                <span class="ml-4 text-sm font-medium">สกลนคร, ประเทศไทย</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4 mt-10">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-pastel-accent transition-colors duration-300">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-pastel-accent transition-colors duration-300">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-pastel-accent transition-colors duration-300">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="md:w-3/5 p-8">
+                    <form id="contactForm" onsubmit="event.preventDefault(); showSuccessMessage();">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">นาย คมสัน</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-pastel-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">อีเมล</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-pastel-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white" placeholder="john@example.com" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">ข้อความ</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-pastel-accent focus:border-transparent outline-none transition-all bg-gray-50 focus:bg-white resize-none" placeholder="สวัสดี ฉันสนใจอยากให้คุณช่วย..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-pastel-accent text-white font-bold py-3 px-4 rounded-lg hover:bg-pink-500 transition-colors duration-300 shadow-md hover:shadow-lg">
+                                ส่งข้อความ
+                            </button>
+                        </div>
+                        
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="successMsg" class="hidden mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-center text-sm font-medium flex items-center justify-center">
+                            <i class="fa-solid fa-check-circle mr-2"></i> ส่งข้อความสำเร็จ! จะรีบตอบกลับนะคะ
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pastel-pink/30 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <a href="#" class="text-xl font-bold text-pastel-accent tracking-wider">
+                    <i class="fa-solid fa-heart mr-2 text-pastel-pink"></i>MyPort
+                </a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> My Portfolio. Crafted with <i class="fa-solid fa-heart text-pastel-pink mx-1"></i>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-md');
+                navbar.classList.remove('glass', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-md');
+                navbar.classList.add('glass', 'shadow-sm');
+            }
+        });
+
+        // Form submission simulation
+        function showSuccessMessage() {
+            const btn = document.querySelector('button[type="submit"]');
+            const msg = document.getElementById('successMsg');
+            const form = document.getElementById('contactForm');
+            
+            // Change button state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่ง...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simulate API call
+            setTimeout(() => {
+                btn.innerHTML = 'ส่งข้อความ';
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                
+                // Show success message
+                msg.classList.remove('hidden');
+                form.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    msg.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
